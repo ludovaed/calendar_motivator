@@ -1,0 +1,111 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 30
+skinparam ArrowColor #4B5563
+skinparam ArrowThickness 1.5
+
+skinparam rectangle {
+  RoundCorner 16
+  BorderColor #2F3B52
+  FontColor #1F2937
+  BackgroundColor white
+}
+
+skinparam package {
+  RoundCorner 16
+  BorderColor #2F3B52
+  FontColor #1F2937
+  BackgroundColor white
+}
+
+skinparam note {
+  BackgroundColor #FFF8DC
+  BorderColor #C8A951
+  FontColor #3A2F1F
+}
+
+title Итоговая схема подключения компонентов устройства
+
+package "Узел питания" as PWR_PACK #E8F0FE {
+  rectangle "Li-ion аккумулятор\n16340, 3,7 В" as BAT #F1FAEC
+  rectangle "Power Cell\nTroyka-модуль" as PWR #FFFFFF
+  BAT -right- PWR
+}
+
+rectangle "ELBEAR ACE-NANO\nна базе MIK32 Амур" as MCU #DCE8FF
+
+package "Пользовательский ввод" as BTN_PACK #E8F5E9 {
+  rectangle "Кнопка MENU" as BTN_MENU #FFFFFF
+  rectangle "Кнопка BACK" as BTN_BACK #FFFFFF
+  rectangle "Кнопка OK" as BTN_OK #FFFFFF
+  rectangle "Кнопка NEXT" as BTN_NEXT #FFFFFF
+
+  BTN_MENU -right[hidden]- BTN_BACK
+  BTN_BACK -right[hidden]- BTN_OK
+  BTN_OK -right[hidden]- BTN_NEXT
+}
+
+package "Световая индикация" as LED_PACK #E3F2FD {
+  rectangle "Синий LED" as LED_B #FFFFFF
+  rectangle "Красный LED" as LED_R #FFFFFF
+  rectangle "Жёлтый LED" as LED_Y #FFFFFF
+  rectangle "Зелёный LED" as LED_G #FFFFFF
+
+  LED_B -right[hidden]- LED_R
+  LED_R -right[hidden]- LED_Y
+  LED_Y -right[hidden]- LED_G
+}
+
+package "Отображение и время" as IO_PACK #FFF3E0 {
+  rectangle "TFT-дисплей 2.8\"\nSPI 240×320" as TFT #FFFFFF
+  rectangle "DS3231\nRTC-модуль" as RTC #F6F0FF
+  TFT -right[hidden]- RTC
+}
+
+PWR -right- MCU
+
+MCU -up- BTN_MENU
+MCU -up- BTN_BACK
+MCU -up- BTN_OK
+MCU -up- BTN_NEXT
+
+MCU -right- LED_B
+MCU -right- LED_R
+MCU -right- LED_Y
+MCU -right- LED_G
+
+MCU -down- TFT
+MCU -down- RTC
+
+note top of PWR
+Используется как автономный
+источник питания устройства
+end note
+
+note top of MCU
+Центральный узел системы:
+обработка нажатий кнопок,
+управление экраном,
+логика интерфейса,
+работа с RTC и индикацией
+end note
+
+note bottom of TFT
+Отображаются время, дата,
+день недели, фразы,
+меню и настройки
+end note
+
+note bottom of RTC
+Модуль поддерживает
+хранение времени и даты
+при отключении питания
+end note
+
+@enduml
