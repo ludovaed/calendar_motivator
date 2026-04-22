@@ -1,0 +1,41 @@
+@startuml
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 14
+
+skinparam rectangle {
+    RoundCorner 15
+    BorderColor #4F4F4F
+    FontColor #222222
+}
+
+skinparam nodesep 45
+skinparam ranksep 35
+
+top to bottom direction
+
+rectangle "Проект\ncalendar_motivator" as PROJECT #DCEBFF
+
+rectangle "Прошивка\n\nИсходный код устройства,\nскетчи и используемые библиотеки" as FW #F7F7F7
+rectangle "Модели корпуса\n\n3D-модели, элементы конструкции\nи материалы для печати" as CAD #F7F7F7
+rectangle "Схемы подключения\n\nФайлы схем, SVG-элементы,\nPlantUML и иллюстрации" as SCH #F7F7F7
+rectangle "Фотографии прототипа\n\nИзображения устройства,\nэкрана, корпуса и сборки" as PHOTO #F7F7F7
+rectangle "Документация\n\nПояснительная записка,\nруководства и дополнительные материалы" as DOC #F7F7F7
+
+FW -- PROJECT
+CAD -- PROJECT
+SCH -- PROJECT
+PHOTO -- PROJECT
+DOC -- PROJECT
+
+FW -[hidden]right- CAD
+CAD -[hidden]right- SCH
+PHOTO -[hidden]right- DOC
+
+FW -[hidden]down- PHOTO
+CAD -[hidden]down- PROJECT
+SCH -[hidden]down- DOC
+
+@enduml
